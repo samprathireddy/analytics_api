@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: analytics-api
+    env: docker
+    repo: https://github.com/samprathireddy/analytics_api
+    branch: main
+    plan: free
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        value: ${DATABASE_URL}
+      - key: REDIS_HOST
+        value: ${REDIS_HOST}
+      - key: PORT
+        value: 3000

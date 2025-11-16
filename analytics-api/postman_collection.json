@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Analytics API",
+    "_postman_id": "f1e2d3c4-analytics",
+    "description": "Collection for Analytics API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register App",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"My App\", \"domain\": \"https://example.com\", \"googleIdToken\": \"\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Collect Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key-id",
+            "value": "{{apiKeyId}}"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event\": \"login_form_cta_click\", \"url\": \"https://example.com/page\", \"referrer\": \"https://google.com\", \"device\": \"mobile\", \"ipAddress\": \"1.2.3.4\", \"timestamp\": \"2024-02-20T12:34:56Z\", \"metadata\": {\"browser\": \"Chrome\"}}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/analytics/collect",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "analytics",
+            "collect"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Event Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key-id",
+            "value": "{{apiKeyId}}"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/analytics/event-summary?event=login_form_cta_click",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "analytics",
+            "event-summary"
+          ],
+          "query": [
+            {
+              "key": "event",
+              "value": "login_form_cta_click"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "apiKeyId",
+      "value": ""
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ]
+}
